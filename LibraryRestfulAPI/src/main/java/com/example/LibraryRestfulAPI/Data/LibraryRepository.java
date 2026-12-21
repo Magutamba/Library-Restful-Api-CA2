@@ -1,4 +1,4 @@
-package com.example.LibraryRestfulAPI.Data;
+package com.example.LibraryRestfulAPI.data;
 
 import java.util.HashMap;
 
@@ -27,5 +27,9 @@ public class LibraryRepository {
 
     public HashMap<String, Loan> getLoans(){
         return loans;
+    }
+    //method to remove all loans associated with a member
+    public void removeAllLoans(String memberId){
+        loans.entrySet().removeIf(loan -> loan.getValue().getMemberId().equals(memberId));
     }
 }

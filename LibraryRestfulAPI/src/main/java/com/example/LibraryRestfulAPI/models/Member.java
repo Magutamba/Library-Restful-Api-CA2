@@ -28,5 +28,11 @@ public class Member {
     public String getMemberName() {
         return memberName;
     }
+    @Override
+    public String toString() {
+        return "Member [memberId=" + memberId + ", memberName=" + memberName + "]";
+    }
+
+    
     
 }
