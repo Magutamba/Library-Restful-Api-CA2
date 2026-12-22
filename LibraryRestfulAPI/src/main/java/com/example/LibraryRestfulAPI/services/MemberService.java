@@ -55,7 +55,7 @@ public class MemberService {
         if (member == null) {
             return Optional.empty();
         }
-        libraryRepository.removeAllLoans(memberId);
+        libraryRepository.removeAllLoansByMember(memberId);
         libraryRepository.getMembers().remove(memberId);
         //optional still as local member object that was removed
         //returned to controller to confirm deletion was successful

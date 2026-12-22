@@ -67,7 +67,7 @@ public class BookService {
         if(book == null){
             return Optional.empty();
         }
-        libraryRepository.removeAllLoans(bookId);
+        libraryRepository.removeAllLoansByBook(bookId);
         libraryRepository.getBooks().remove(book);
         //optional still as local book object that was removed
         //returned to controller to confirm deletion was successful

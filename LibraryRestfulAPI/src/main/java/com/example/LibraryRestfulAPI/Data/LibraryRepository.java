@@ -29,11 +29,11 @@ public class LibraryRepository {
         return loans;
     }
     //method to remove all loans associated with a member
-    public void removeAllLoans(String memberId){
+    public void removeAllLoansByMember(String memberId){
         loans.entrySet().removeIf(loan -> loan.getValue().getMemberId().equals(memberId));
     }
     //method to remove all loans associated with a bookId
-    public void removeAllLoans(String bookId){
+    public void removeAllLoansByBook(String bookId){
         loans.entrySet().removeIf(loan -> loan.getValue().getBookId().equals(bookId));
     }
 }

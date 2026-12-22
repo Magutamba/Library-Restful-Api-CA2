@@ -84,5 +84,4 @@ public class BookController {
         }
         return new ResponseEntity<>("Book with Id:"+bookId+" does not exist.", HttpStatus.NOT_FOUND);
     }
-    
 }
