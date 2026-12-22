@@ -31,7 +31,11 @@ public class BookService {
     //retrieve book
     public Optional<Book> getBook(String bookId){
         Book book = libraryRepository.getBooks().get(bookId);
-        //ofNullable is used to wrap the member object in an Optional, which can be empty if the member does not exist. This prevents null pointer exceptions when trying to access the book object.
+        /*
+         ofNullable is used to wrap the member object in an Optional
+         which can be empty if the member does not exist.
+         This prevents null pointer exceptions when trying to access the book object.
+         */
         return Optional.ofNullable(book);
     }
 
