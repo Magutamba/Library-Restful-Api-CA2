@@ -11,7 +11,7 @@ import com.example.LibraryRestfulAPI.models.Member;
 @Service
 public class MemberService {
     private LibraryRepository libraryRepository;
-
+    //dependency injection of the LibraryRepository into the member service
     public MemberService(LibraryRepository libraryRepository) {
         this.libraryRepository = libraryRepository;
 
