@@ -42,7 +42,10 @@ public class MemberService {
             return Optional.empty();
         }
         member.setMemberName(memberName);
-        //ofNullable is used to wrap the member object in an Optional, which can be empty if the member does not exist. This prevents null pointer exceptions when trying to access the member object.
+        /*ofNullable is used to wrap the member object in an Optional
+         which can be empty if the member does not exist.
+         This prevents null pointer exceptions when trying to access the member object.
+        */
         return Optional.ofNullable(member);
     }
 
@@ -54,13 +57,15 @@ public class MemberService {
         }
         libraryRepository.removeAllLoans(memberId);
         libraryRepository.getMembers().remove(memberId);
-        //optional still as local member object that was removed, returned to controller to confirm deletion was successful
+        //optional still as local member object that was removed
+        //returned to controller to confirm deletion was successful
         return Optional.of(member);
     }
 
     // retrieve all members
     public ArrayList<Member> getAllMembers() {
-        //return a new arraylist of all members, an empty arrayList is automatically returned of there are no members in the hashmap
+        //return a new arraylist of all members
+        //an empty arrayList is automatically returned of there are no members in the hashmap
         return new ArrayList<>(libraryRepository.getMembers().values());
     }
 

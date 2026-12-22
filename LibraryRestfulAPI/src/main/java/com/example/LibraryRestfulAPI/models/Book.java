@@ -2,7 +2,7 @@ package com.example.LibraryRestfulAPI.models;
 
 public class Book {
     //variables
-    private String bookId,Title, author,genre;
+    private String bookId,Title, author,category;
     //default constructor
     public Book(){
 
@@ -12,7 +12,7 @@ public class Book {
         this.bookId = bookId;
         Title = title;
         this.author = author;
-        this.genre = genre;
+        this.category = genre;
     }
     public void setBookId(String bookId) {
         this.bookId = bookId;
@@ -23,8 +23,8 @@ public class Book {
     public void setAuthor(String author) {
         this.author = author;
     }
-    public void setGenre(String genre) {
-        this.genre = genre;
+    public void setCategory(String genre) {
+        this.category = genre;
     }
     public String getBookId() {
         return bookId;
@@ -35,8 +35,8 @@ public class Book {
     public String getAuthor() {
         return author;
     }
-    public String getGenre() {
-        return genre;
+    public String getCategory() {
+        return category;
     }
 
     
