@@ -41,7 +41,7 @@ public class MemberController {
             // get the member object from the optional and return it with a 200 OK status
             return new ResponseEntity<>(member.get(), HttpStatus.OK);
         }
-        // map ensures that the error message is a JSON error object
+        // map ensures that the error message is a JSON error object, key and value pair rather than a string
         return new ResponseEntity<>(Map.of("error", "Member with Id: " + memberId + " was not found."),
                 HttpStatus.NOT_FOUND);
     }
@@ -62,8 +62,8 @@ public class MemberController {
         if (existing.isPresent()) {
             return new ResponseEntity<>(existing.get(), HttpStatus.CREATED);
         }
-
-        return new ResponseEntity<>("Member with Id :" + member.getMemberId() + " already exists.",
+        // map ensures that the error message is a JSON error object, key and value pair rather than a string
+        return new ResponseEntity<>(Map.of("error","Member with Id :" + member.getMemberId() + " already exists."),
                 HttpStatus.CONFLICT);
     }
 
@@ -73,7 +73,8 @@ public class MemberController {
         if (updated.isPresent()) {
             return new ResponseEntity<>(updated.get(), HttpStatus.OK);
         }
-        return new ResponseEntity<>("Member with Id: " + memberId + " couldn't be found.", HttpStatus.NOT_FOUND);
+        // map ensures that the error message is a JSON error object, key and value pair rather than a string
+        return new ResponseEntity<>(Map.of("error","Member with Id: " + memberId + " couldn't be found."), HttpStatus.NOT_FOUND);
     }
 
     @DeleteMapping("/members/{memberId}")

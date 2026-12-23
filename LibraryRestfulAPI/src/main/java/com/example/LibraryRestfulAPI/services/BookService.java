@@ -18,11 +18,11 @@ public class BookService {
     }
 
     //add a new book
-    public Optional<Book> addBook(String bookId, String title, String author, String genre){
+    public Optional<Book> addBook(String bookId, String title, String author, String genre, String publicationYear){
         if(libraryRepository.getBooks().containsKey(bookId)){
             return Optional.empty();
         }
-        Book book = new Book(bookId, title, author, genre);
+        Book book = new Book(bookId, title, author, genre,publicationYear);
         libraryRepository.getBooks().put(bookId, book);
         return Optional.of(book);
 
@@ -51,7 +51,7 @@ public class BookService {
                 .toList();
     }
     //update book method
-    public Optional<Book> updateBook(String bookId, String title, String author, String category){
+    public Optional<Book> updateBook(String bookId, String title, String author, String category, String publicationYear){
         Book book = libraryRepository.getBooks().get(bookId);
         if(book == null){
             return Optional.empty();
@@ -59,6 +59,7 @@ public class BookService {
         book.setTitle(title);
         book.setAuthor(author);
         book.setCategory(category);
+        book.setPublicationYear(publicationYear);
         /*ofNullable is used to wrap the book object in an Optional
           which can be empty if the member does not exist.
           This prevents null pointer exceptions when trying to access the book object.

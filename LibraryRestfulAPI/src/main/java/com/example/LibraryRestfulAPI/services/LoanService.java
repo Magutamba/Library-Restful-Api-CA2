@@ -54,7 +54,7 @@ public class LoanService {
     public Optional<Loan> cancelLoan(String memberId, String bookId){
        String loanKey = memberId + "-" + bookId;
        //remove will return a null if loan doesn't exist
-       Loan removedLoan = libraryRepository.getLoans().remove(loanKey);
+       Loan removedLoan = libraryRepository.getLoans().remove(loanKey.toLowerCase());
        //optional still as local cancelled loan object that was removed
        //returned to controller to confirm deletion was successful
        return Optional.ofNullable(removedLoan);

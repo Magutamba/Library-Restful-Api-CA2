@@ -1,5 +1,6 @@
 package com.example.LibraryRestfulAPI.controller;
 
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
@@ -18,7 +19,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 
 @RestController
-@RequestMapping("/books")
 public class LoanController {
     private final LoanService loanService;
 
@@ -27,7 +27,7 @@ public class LoanController {
     }
 
     //add loan
-    @PostMapping("/{bookId}/loans/{memberId}")
+    @PostMapping("/books/{bookId}/loans/{memberId}")
     public ResponseEntity<Object> addLoan(@PathVariable String memberId, @PathVariable String bookId) {
         /*
            a wrapper object that may or may not contain a non-null value. It is used to
@@ -45,7 +45,7 @@ public class LoanController {
     }
 
     //get specific loan by memberId
-    @GetMapping("/{bookId}/loans")
+    @GetMapping("/books/{bookId}/loans")
     public ResponseEntity<Object> getLoansByBook(@PathVariable String bookId) {
         if(!loanService.bookExists(bookId)){
             return new ResponseEntity<>("Book with "+bookId+" not found", HttpStatus.NOT_FOUND);
@@ -57,19 +57,21 @@ public class LoanController {
     //get member who as loans
     @GetMapping("/members/{memberId}/loans")
     public ResponseEntity<Object>  getLoansByMember(@PathVariable String memberId){
-    if(!loanService.memberExists(memberId)){
-        return new ResponseEntity<>("Member with "+memberId+" does not exist", HttpStatus.NOT_FOUND);
-    }    
+        if(!loanService.memberExists(memberId)){
+            // map ensures that the error message is a JSON error object, key and value pair rather than a string
+            return new ResponseEntity<>(Map.of("error","Member with "+memberId+" does not exist"), HttpStatus.NOT_FOUND);
+        }
         return new ResponseEntity<>(loanService.getAllLoansByMember(memberId), HttpStatus.OK);
     }
     
     //delete loan
-    @DeleteMapping("/{bookId}/loans/{memberId}")
+    @DeleteMapping("/books/{bookId}/loans/{memberId}")
     public ResponseEntity<Object> cancellLoan(@PathVariable String memberId, @PathVariable String bookId){
         Optional<Loan> cancelled = loanService.cancelLoan(memberId, bookId);
         if(cancelled.isPresent()){
             return new ResponseEntity<>(cancelled.get(), HttpStatus.OK);
         }
-        return new ResponseEntity<>("This loan doesn't exist", HttpStatus.NOT_FOUND); 
+        // map ensures that the error message is a JSON error object, key and value pair rather than a string
+        return new ResponseEntity<>(Map.of("error","This loan doesn't exist"), HttpStatus.NOT_FOUND); 
     }  
 }
