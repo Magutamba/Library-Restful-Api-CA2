@@ -32,12 +32,12 @@ public class LoanService {
     }
     //create a new book loan
     public Optional<Loan> createLoan(String memberId, String bookId){
-        if(!memberExists(memberId) || !bookExists(bookId)){
+        if(!memberExists(memberId) || !bookExists(bookId) || loanExists(memberId, bookId)){
             return Optional.empty();
         }
-        Loan loan = new Loan(bookId, memberId);
+        Loan loan = new Loan(memberId,bookId);
         String loanKey = memberId +"-"+bookId;
-        libraryRepository.getLoans().put(loanKey,loan);
+        libraryRepository.getLoans().put(loanKey.toLowerCase(),loan);
         return Optional.of(loan);
     }
     //retrieve a specific loan
@@ -48,15 +48,12 @@ public class LoanService {
     //retrieve all loans for a specific member
     public List<Loan> getAllLoansByMember(String memberId){
         return libraryRepository.getLoans().values().stream()
-                .filter(loan -> loan.getMemberId().equalsIgnoreCase(memberId))
-                .toList();
+                .filter(loan -> loan.getMemberId().equalsIgnoreCase(memberId)).toList();
     }
     //cancel a loan
     public Optional<Loan> cancelLoan(String memberId, String bookId){
-       if(!loanExists(memberId, bookId)){
-            return Optional.empty();
-       }
        String loanKey = memberId + "-" + bookId;
+       //remove will return a null if loan doesn't exist
        Loan removedLoan = libraryRepository.getLoans().remove(loanKey);
        //optional still as local cancelled loan object that was removed
        //returned to controller to confirm deletion was successful

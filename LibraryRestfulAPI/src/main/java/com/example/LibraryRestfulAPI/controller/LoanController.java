@@ -39,7 +39,7 @@ public class LoanController {
         }
         Optional<Loan> createdLoan = loanService.createLoan(memberId, bookId);
         if(createdLoan.isPresent()){
-            return new ResponseEntity<>("Loan was successful", HttpStatus.CREATED);
+            return new ResponseEntity<>(createdLoan.get(), HttpStatus.CREATED);
         }
         return new ResponseEntity<>("Loan already exists", HttpStatus.CONFLICT);
     }
@@ -68,14 +68,8 @@ public class LoanController {
     public ResponseEntity<Object> cancellLoan(@PathVariable String memberId, @PathVariable String bookId){
         Optional<Loan> cancelled = loanService.cancelLoan(memberId, bookId);
         if(cancelled.isPresent()){
-
+            return new ResponseEntity<>(cancelled.get(), HttpStatus.OK);
         }
-        if(!loanService.loanExists(memberId, bookId)){
-            return new ResponseEntity<>("This loan doesn't exist", HttpStatus.NOT_FOUND);   
-        }
-        return new ResponseEntity<>(loanService.cancelLoan(memberId, bookId)+"Loan successfully delete", HttpStatus.OK);
-    }
-    
-    
-
+        return new ResponseEntity<>("This loan doesn't exist", HttpStatus.NOT_FOUND); 
+    }  
 }

@@ -39,7 +39,7 @@ public class BookController {
          */
         Optional<Book> createdBook = bookService.addBook(book.getBookId(), book.getTitle(), book.getAuthor(), book.getCategory());
         if(createdBook.isPresent()){
-            return new ResponseEntity<>(createdBook.get()+" created successfully", HttpStatus.CREATED);
+            return new ResponseEntity<>(createdBook.get(), HttpStatus.CREATED);
 
         }
         return new ResponseEntity<>("Book with Id:"+book.getBookId()+" already exists.", HttpStatus.CONFLICT);

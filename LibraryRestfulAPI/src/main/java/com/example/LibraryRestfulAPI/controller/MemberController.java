@@ -60,7 +60,7 @@ public class MemberController {
          */
         Optional<Member> existing = memberService.createMember(member.getMemberId(), member.getMemberName());
         if (existing.isPresent()) {
-            return new ResponseEntity<>(existing.get() + " created successfully", HttpStatus.CREATED);
+            return new ResponseEntity<>(existing.get(), HttpStatus.CREATED);
         }
 
         return new ResponseEntity<>("Member with Id :" + member.getMemberId() + " already exists.",
