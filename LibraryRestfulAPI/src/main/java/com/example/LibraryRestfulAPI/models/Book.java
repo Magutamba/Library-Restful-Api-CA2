@@ -8,11 +8,11 @@ public class Book {
 
     }
     //overloaded constructor
-    public Book(String bookId, String title, String author, String genre, String publicationYear) {
+    public Book(String bookId, String title, String author, String category, String publicationYear) {
         this.bookId = bookId;
         Title = title;
         this.author = author;
-        this.category = genre;
+        this.category = category;
         this.publicationYear = publicationYear;
     }
     public void setBookId(String bookId) {
