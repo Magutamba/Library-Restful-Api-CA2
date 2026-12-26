@@ -34,13 +34,13 @@ public class LoanController {
            the presence or absence of a value, and to avoid null pointer exceptions.
          */
         if(!loanService.memberExists(memberId) || !loanService.bookExists(bookId)){
-            return new ResponseEntity<>("Member or Book does not exist", HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(Map.of("error","Member or Book does not exist"), HttpStatus.NOT_FOUND);
         }
         Optional<Loan> createdLoan = loanService.createLoan(memberId, bookId);
         if(createdLoan.isPresent()){
             return new ResponseEntity<>(createdLoan.get(), HttpStatus.CREATED);
         }
-        return new ResponseEntity<>("Loan already exists", HttpStatus.CONFLICT);
+        return new ResponseEntity<>(Map.of("error","Loan already exists"), HttpStatus.CONFLICT);
     }
 
     //get specific loan by memberId

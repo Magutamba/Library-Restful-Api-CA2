@@ -18,11 +18,11 @@ public class BookService {
     }
 
     //add a new book
-    public Optional<Book> addBook(String bookId, String title, String author, String genre, String publicationYear){
+    public Optional<Book> addBook(String bookId, String title, String author, String category, String publicationYear){
         if(libraryRepository.getBooks().containsKey(bookId)){
             return Optional.empty();
         }
-        Book book = new Book(bookId, title, author, genre,publicationYear);
+        Book book = new Book(bookId, title, author, category,publicationYear);
         libraryRepository.getBooks().put(bookId, book);
         return Optional.of(book);
 

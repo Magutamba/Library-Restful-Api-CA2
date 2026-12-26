@@ -24,15 +24,21 @@ public class LoanService {
     public boolean bookExists(String bookId){
         return libraryRepository.getBooks().containsKey(bookId);
     }
-    //check if loan exists
+    //check if member already as book on loan exists
     public boolean loanExists(String memberId,String bookId){
         return libraryRepository.getLoans().values().stream()
         .anyMatch(loan -> loan.getMemberId().equalsIgnoreCase(memberId) &&
          loan.getBookId().equalsIgnoreCase(bookId));
     }
+    //check if a book is currently on loan
+    public boolean isBookOnLoan(String bookId){
+        return libraryRepository.getLoans().values().stream()
+        .anyMatch(loan -> loan.getBookId().equalsIgnoreCase(bookId));
+    }
     //create a new book loan
     public Optional<Loan> createLoan(String memberId, String bookId){
-        if(!memberExists(memberId) || !bookExists(bookId) || loanExists(memberId, bookId)){
+        if(!memberExists(memberId) || !bookExists(bookId) || loanExists(memberId, bookId) 
+            || isBookOnLoan(bookId)){
             return Optional.empty();
         }
         Loan loan = new Loan(memberId,bookId);
