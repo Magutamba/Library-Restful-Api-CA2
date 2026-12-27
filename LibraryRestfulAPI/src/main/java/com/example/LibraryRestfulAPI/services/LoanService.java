@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.LibraryRestfulAPI.data.LibraryRepository;
 import com.example.LibraryRestfulAPI.models.Loan;
+import com.example.LibraryRestfulAPI.models.Book;
 
 @Service
 public class LoanService {
@@ -52,9 +53,11 @@ public class LoanService {
                 .filter(loan -> loan.getBookId().equalsIgnoreCase(bookId)).toList();
     }
     //retrieve all loans for a specific member
-    public List<Loan> getAllLoansByMember(String memberId){
+    public List<Book> getAllLoansByMember(String memberId){
         return libraryRepository.getLoans().values().stream()
-                .filter(loan -> loan.getMemberId().equalsIgnoreCase(memberId)).toList();
+                .filter(loan -> loan.getMemberId().equalsIgnoreCase(memberId))
+                .map(loan -> libraryRepository.getBooks().get(loan.getBookId()))
+                .toList();
     }
     //cancel a loan
     public Optional<Loan> cancelLoan(String memberId, String bookId){

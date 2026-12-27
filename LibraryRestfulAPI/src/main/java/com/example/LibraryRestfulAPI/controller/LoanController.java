@@ -47,7 +47,7 @@ public class LoanController {
     @GetMapping("/books/{bookId}/loans")
     public ResponseEntity<Object> getLoansByBook(@PathVariable String bookId) {
         if(!loanService.bookExists(bookId)){
-            return new ResponseEntity<>("Book with "+bookId+" not found", HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(Map.of("error","Book with "+bookId+" not found"), HttpStatus.NOT_FOUND);
         }
         return new ResponseEntity<>(loanService.getLoansByBookId(bookId), HttpStatus.OK);
         
